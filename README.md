@@ -131,3 +131,4 @@ One-time AI-powered money explanation tool. Turns 5 numbers into a clear story o
 **WeTransfer for your money story**
 
 Live at: https://moneysnap-ai.onrender.com
+# moneysnap
