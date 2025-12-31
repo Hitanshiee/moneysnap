@@ -1,0 +1,16 @@
+services:
+  - type: web
+    name: moneysnap-ai
+    env: python
+    region: singapore  # or oregon, frankfurt, etc
+    buildCommand: cd server && pip install -r requirements.txt
+    startCommand: cd server && python app.py
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.9.0
+    healthCheckPath: /health
+    autoDeploy: true
+    disk:
+      name: moneysnap-data
+      mountPath: /data
+      sizeGB: 1

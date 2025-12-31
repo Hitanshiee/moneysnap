@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Money Story • MoneySnap AI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* RESET & BASE */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* HEADER */
+        .header {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 20px 30px;
+            border-radius: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 24px;
+            font-weight: 700;
+            color: #333;
+        }
+
+        .logo i {
+            color: #667eea;
+            font-size: 28px;
+        }
+
+        .new-analysis-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 12px 25px;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+        }
+
+        .new-analysis-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+        }
+
+        /* CARD */
+        .card {
+            background: white;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            margin-bottom: 30px;
+        }
+
+        .title {
+            font-size: 32px;
+            color: #333;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .title i {
+            color: #667eea;
+            font-size: 36px;
+        }
+
+        .subtitle {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 40px;
+            line-height: 1.6;
+        }
+
+        /* RESULT SECTIONS */
+        .result-section {
+            background: #f9f9f9;
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s;
+        }
+
+        .result-section:hover {
+            transform: translateY(-5px);
+        }
+
+        .result-section h2 {
+            color: #333;
+            margin-bottom: 20px;
+            font-size: 22px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        /* STORY BOX */
+        .story-box {
+            background: #f8f9ff;
+            padding: 25px;
+            border-radius: 12px;
+            line-height: 1.8;
+            color: #444;
+            font-size: 17px;
+            border: 2px solid #e8f4ff;
+        }
+
+        /* SCORE BOX */
+        .score-box {
+            display: flex;
+            align-items: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .score-value {
+            font-size: 28px;
+            font-weight: 700;
+            padding: 15px 30px;
+            border-radius: 12px;
+            background: #f8f9ff;
+            border: 3px solid;
+            min-width: 200px;
+            text-align: center;
+        }
+
+        .score-explanation {
+            font-size: 16px;
+            color: #666;
+            flex: 1;
+            line-height: 1.6;
+        }
+
+        /* SHOCK, INSIGHT, ADVICE BOXES */
+        .shock-box, .insight-box, .advice-box {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+            padding: 20px;
+            background: #f8f9ff;
+            border-radius: 12px;
+            font-size: 17px;
+        }
+
+        .shock-box i, .insight-box i, .advice-box i {
+            font-size: 28px;
+            color: #667eea;
+            margin-top: 5px;
+        }
+
+        /* CHATBOT */
+        .chatbot-section {
+            background: linear-gradient(135deg, #f0f7ff, #e8f0ff);
+            padding: 30px;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .chatbot-section h3 {
+            font-size: 20px;
+            color: #333;
+            margin-bottom: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-examples {
+            display: flex;
+            gap: 15px;
+            margin: 25px 0;
+            flex-wrap: wrap;
+        }
+
+        .chat-question {
+            padding: 15px 25px;
+            background: white;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 16px;
+            font-weight: 500;
+            border: none;
+        }
+
+        .chat-question:hover {
+            background: #667eea;
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(102, 126, 234, 0.2);
+        }
+
+        .chat-response {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            min-height: 120px;
+            line-height: 1.7;
+            color: #444;
+            border-left: 4px solid #667eea;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+
+        /* ACTIONS */
+        .actions-section {
+            display: flex;
+            gap: 15px;
+            margin: 40px 0 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .action-btn {
+            padding: 18px 30px;
+            border-radius: 12px;
+            border: none;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            min-width: 180px;
+            justify-content: center;
+            text-decoration: none;
+        }
+
+        .share-btn { 
+            background: #4267B2; 
+            color: white; 
+        }
+        .pdf-btn { 
+            background: #FF6B6B; 
+            color: white; 
+        }
+        .new-btn { 
+            background: #28a745; 
+            color: white; 
+        }
+
+        .action-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+        }
+
+        /* DISCLAIMER */
+        .disclaimer-box {
+            background: rgba(255,255,255,0.95);
+            padding: 20px;
+            border-radius: 12px;
+            margin-top: 30px;
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            color: #666;
+            border: 2px solid #e8f4ff;
+        }
+
+        .disclaimer-box i {
+            color: #667eea;
+            font-size: 20px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .header {
+                flex-direction: column;
+                gap: 20px;
+                text-align: center;
+            }
+            
+            .score-box {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .score-value {
+                min-width: auto;
+            }
+            
+            .actions-section {
+                flex-direction: column;
+            }
+            
+            .action-btn {
+                width: 100%;
+            }
+            
+            .chat-examples {
+                flex-direction: column;
+            }
+            
+            .card {
+                padding: 25px;
+            }
+            
+            .title {
+                font-size: 26px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>MoneySnap AI</span>
+            </div>
+            <a href="index.html" class="new-analysis-btn">
+                <i class="fas fa-plus"></i>
+                New Analysis
+            </a>
+        </header>
+
+        <!-- Results Card -->
+        <div class="card">
+            <div class="result-header">
+                <h1 class="title">
+                    <i class="fas fa-book-open"></i>
+                    Your Money Story
+                </h1>
+                <p class="subtitle">AI explanation of your financial reality</p>
+            </div>
+
+            <!-- Results Container -->
+            <div id="results-container">
+                <!-- AI Story -->
+                <div class="result-section story-section">
+                    <h2><i class="fas fa-comment"></i> AI Money Story</h2>
+                    <div id="ai-story" class="story-box">
+                        Loading your story...
+                    </div>
+                </div>
+
+                <!-- Score -->
+                <div class="result-section score-section">
+                    <h2><i class="fas fa-chart-line"></i> Busy But Broke Score</h2>
+                    <div id="score-display" class="score-box">
+                        <div id="score-value" class="score-value">🔴 High Risk</div>
+                        <div id="score-explanation" class="score-explanation">
+                            Loading analysis...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Month End Shock -->
+                <div class="result-section shock-section">
+                    <h2><i class="fas fa-calendar-times"></i> Month-End Reality</h2>
+                    <div id="month-end-shock" class="shock-box">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        <div id="shock-text">Loading pattern...</div>
+                    </div>
+                </div>
+
+                <!-- Work → Money Insight -->
+                <div class="result-section insight-section">
+                    <h2><i class="fas fa-lightbulb"></i> Work → Money Insight</h2>
+                    <div id="work-insight" class="insight-box">
+                        <i class="fas fa-bolt"></i>
+                        <div id="insight-text">Calculating insight...</div>
+                    </div>
+                </div>
+
+                <!-- AI Advice -->
+                <div class="result-section advice-section">
+                    <h2><i class="fas fa-hand-holding-heart"></i> One Clear Next Step</h2>
+                    <div id="ai-advice" class="advice-box">
+                        <i class="fas fa-star"></i>
+                        <div id="advice-text">Generating advice...</div>
+                    </div>
+                </div>
+
+                <!-- Optional Chatbot -->
+                <div class="chatbot-section">
+                    <h3><i class="fas fa-robot"></i> Ask More About Your Money</h3>
+                    <div class="chatbot-box">
+                        <div class="chat-examples">
+                            <button class="chat-question" data-q="Why am I always broke?">
+                                "Why am I always broke?"
+                            </button>
+                            <button class="chat-question" data-q="What should I change first?">
+                                "What should I change first?"
+                            </button>
+                            <button class="chat-question" data-q="Is my income low?">
+                                "Is my income low?"
+                            </button>
+                            <button class="chat-question" data-q="How to save more?">
+                                "How to save more?"
+                            </button>
+                            <button class="chat-question" data-q="Should I invest?">
+                                "Should I invest?"
+                            </button>
+                        </div>
+                        <div id="chat-response" class="chat-response">
+                            Click any question above to get AI-powered advice about your specific money situation...
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Share & Actions -->
+                <div class="actions-section">
+                    <button id="share-btn" class="action-btn share-btn">
+                        <i class="fas fa-share-alt"></i>
+                        Share Insight
+                    </button>
+                    <button id="pdf-btn" class="action-btn pdf-btn">
+                        <i class="fas fa-file-pdf"></i>
+                        Save as PDF
+                    </button>
+                    <a href="index.html" class="action-btn new-btn">
+                        <i class="fas fa-redo"></i>
+                        New Analysis
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Disclaimer -->
+        <div class="disclaimer-box">
+            <i class="fas fa-info-circle"></i>
+            <div>
+                <strong>AI-Powered Insight:</strong> This analysis uses AI to explain your money patterns. 
+                It's educational, not financial advice. Your data is never stored.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========================
+        // LOAD ANALYSIS DATA
+        // ========================
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log("MoneySnap AI Results Page Loaded");
+            
+            // Try to get analysis data
+            let analysis = null;
+            
+            // Method 1: Check sessionStorage
+            try {
+                const savedData = sessionStorage.getItem('moneyAnalysis');
+                if (savedData) {
+                    analysis = JSON.parse(savedData);
+                    console.log("Loaded from sessionStorage:", analysis);
+                }
+            } catch(e) {
+                console.error("Error loading from sessionStorage:", e);
+            }
+            
+            // Method 2: Check URL parameters
+            if (!analysis) {
+                const urlParams = new URLSearchParams(window.location.search);
+                const dataParam = urlParams.get('data');
+                if (dataParam) {
+                    try {
+                        analysis = JSON.parse(decodeURIComponent(dataParam));
+                        console.log("Loaded from URL:", analysis);
+                    } catch(e) {
+                        console.error("Error loading from URL:", e);
+                    }
+                }
+            }
+            
+            // Method 3: Use demo data
+            if (!analysis) {
+                console.log("Using demo data");
+                analysis = getDemoAnalysis();
+            }
+            
+            // Display the analysis
+            displayAnalysis(analysis);
+            
+            // Setup interactive elements
+            setupChatbot(analysis);
+            setupActionButtons(analysis);
+        });
+        
+        // ========================
+        // DISPLAY ANALYSIS
+        // ========================
+        function displayAnalysis(analysis) {
+            console.log("Displaying analysis:", analysis);
+            
+            // AI Story
+            const storyEl = document.getElementById('ai-story');
+            if (storyEl && analysis.story) {
+                storyEl.innerHTML = `<div class="story-text">${analysis.story}</div>`;
+            } else if (storyEl) {
+                storyEl.innerHTML = `<div class="story-text">${analysis.explanation || "Your money shows patterns common among professionals. The key is understanding flow."}</div>`;
+            }
+            
+            // Score Display
+            const scoreValue = analysis.score || analysis.risk || '🟡 Medium Risk';
+            const scoreEl = document.getElementById('score-value');
+            if (scoreEl) {
+                scoreEl.textContent = scoreValue;
+                
+                // Color based on score
+                if (scoreValue.includes('🟢') || scoreValue.includes('Low')) {
+                    scoreEl.style.color = '#28a745';
+                    scoreEl.style.borderColor = '#28a745';
+                } else if (scoreValue.includes('🟡') || scoreValue.includes('Medium')) {
+                    scoreEl.style.color = '#ffa502';
+                    scoreEl.style.borderColor = '#ffa502';
+                } else {
+                    scoreEl.style.color = '#ff4757';
+                    scoreEl.style.borderColor = '#ff4757';
+                }
+            }
+            
+            // Score Explanation
+            const scoreExpEl = document.getElementById('score-explanation');
+            if (scoreExpEl) {
+                scoreExpEl.textContent = analysis.scoreExplanation || 
+                    "Based on your income vs expenses ratio and savings pattern";
+            }
+            
+            // Month-End Shock
+            const shockEl = document.getElementById('shock-text');
+            if (shockEl) {
+                shockEl.innerHTML = `<strong>Month-End Reality:</strong> ${analysis.monthEndShock || analysis.monthEnd || "Money typically gets tight in the last week when all expenses converge."}`;
+            }
+            
+            // Work Insight
+            const insightEl = document.getElementById('insight-text');
+            if (insightEl) {
+                insightEl.innerHTML = `<strong>Key Insight:</strong> ${analysis.workMoneyAha || analysis.insight || "Your work-to-money ratio reveals opportunities for optimization."}`;
+            }
+            
+            // AI Advice
+            const adviceEl = document.getElementById('advice-text');
+            if (adviceEl) {
+                adviceEl.innerHTML = `<strong>AI Suggests:</strong> ${analysis.advice || "Start by tracking expenses for 3 days to identify patterns."}`;
+            }
+        }
+        
+        // ========================
+        // CHATBOT FUNCTIONALITY
+        // ========================
+        function setupChatbot(analysis) {
+            const questions = document.querySelectorAll('.chat-question');
+            const responseBox = document.getElementById('chat-response');
+            
+            if (!responseBox || questions.length === 0) return;
+            
+            // Create response map based on analysis
+            const responseMap = {
+                "Why am I always broke?": `
+                    <p><strong>AI Analysis:</strong> Based on your numbers, you're likely experiencing "money timing mismatch."</p>
+                    <p>Income comes at specific times, but expenses are spread throughout the month. Try aligning major bills with paydays.</p>
+                    <p><em>Quick fix:</em> Create a simple calendar of when money comes in vs goes out.</p>
+                `,
+                "What should I change first?": `
+                    <p><strong>Priority Action:</strong> ${analysis.advice || "Start tracking expenses for 3 days"}</p>
+                    <p>Change one habit at a time. Most people see results by:</p>
+                    <ol>
+                        <li>Identifying their top 3 spending categories</li>
+                        <li>Reducing just one by 20% next month</li>
+                        <li>Automating a small savings transfer</li>
+                    </ol>
+                `,
+                "Is my income low?": `
+                    <p><strong>Income Context:</strong> It's not about high vs low, but about <em>value per work hour</em>.</p>
+                    <p>Focus on:</p>
+                    <ul>
+                        <li>Increasing your skills to earn more per hour</li>
+                        <li>Creating multiple income streams</li>
+                        <li>Optimizing what you already earn</li>
+                    </ul>
+                `,
+                "How to save more?": `
+                    <p><strong>Saving Strategy:</strong> Start small and be consistent.</p>
+                    <p>1. <strong>Save First:</strong> Transfer money to savings immediately on payday</p>
+                    <p>2. <strong>Start Tiny:</strong> Even ₹500/month is a start</p>
+                    <p>3. <strong>Increase Gradually:</strong> Add ₹100 more each month</p>
+                    <p>The habit matters more than the amount.</p>
+                `,
+                "Should I invest?": `
+                    <p><strong>Investment Readiness:</strong> First, build your foundation:</p>
+                    <p>✅ <strong>Emergency Fund:</strong> 3-6 months of essential expenses</p>
+                    <p>✅ <strong>High-Interest Debt:</strong> Pay off anything above 10% interest</p>
+                    <p>✅ <strong>Basic Insurance:</strong> Health and term life coverage</p>
+                    <p>Then start with simple index funds or mutual funds.</p>
+                `
+            };
+            
+            // Add click handlers to questions
+            questions.forEach(button => {
+                button.addEventListener('click', function() {
+                    const question = this.getAttribute('data-q');
+                    let response = responseMap[question];
+                    
+                    if (!response) {
+                        response = `
+                            <p><strong>General Advice:</strong> ${analysis.advice || "Focus on understanding your cash flow first."}</p>
+                            <p>Money management is a skill that improves with practice. Start with small, consistent actions.</p>
+                        `;
+                    }
+                    
+                    // Add question context
+                    response = `
+                        <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 2px solid #e8f4ff;">
+                            <i class="fas fa-user-circle" style="color: #667eea;"></i>
+                            <strong style="color: #333;"> You asked:</strong> "${question}"
+                        </div>
+                        <div style="color: #444;">
+                            <i class="fas fa-robot" style="color: #764ba2;"></i>
+                            <strong style="color: #333;"> AI says:</strong>
+                            ${response}
+                        </div>
+                    `;
+                    
+                    // Animate the response
+                    responseBox.style.opacity = '0.7';
+                    responseBox.style.transform = 'translateY(10px)';
+                    
+                    setTimeout(() => {
+                        responseBox.innerHTML = response;
+                        responseBox.style.opacity = '1';
+                        responseBox.style.transform = 'translateY(0)';
+                    }, 300);
+                    
+                    // Add visual feedback to clicked button
+                    this.style.background = '#667eea';
+                    this.style.color = 'white';
+                    
+                    // Reset other buttons
+                    questions.forEach(btn => {
+                        if (btn !== this) {
+                            btn.style.background = 'white';
+                            btn.style.color = '#333';
+                        }
+                    });
+                });
+            });
+        }
+        
+        // ========================
+        // ACTION BUTTONS
+        // ========================
+        function setupActionButtons(analysis) {
+            // Share Button
+            const shareBtn = document.getElementById('share-btn');
+            if (shareBtn) {
+                shareBtn.addEventListener('click', function() {
+                    const story = document.querySelector('.story-text')?.textContent || 
+                                 'AI-powered money insight from MoneySnap';
+                    const score = document.getElementById('score-value')?.textContent || 'Medium Risk';
+                    
+                    const shareText = `💰 My Money Story (${score}):\n${story.substring(0, 150)}...\n\nGet your free analysis at: ${window.location.origin}`;
+                    
+                    // Try Web Share API first
+                    if (navigator.share) {
+                        navigator.share({
+                            title: 'My MoneySnap AI Analysis',
+                            text: shareText,
+                            url: window.location.href
+                        }).catch(err => {
+                            console.log('Share cancelled:', err);
+                            copyToClipboard(shareText, this);
+                        });
+                    } else {
+                        // Fallback to clipboard
+                        copyToClipboard(shareText, this);
+                    }
+                });
+            }
+            
+            // PDF Button (Simulated)
+            const pdfBtn = document.getElementById('pdf-btn');
+            if (pdfBtn) {
+                pdfBtn.addEventListener('click', function() {
+                    const originalHTML = this.innerHTML;
+                    this.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Creating PDF...';
+                    this.disabled = true;
+                    
+                    // Simulate PDF generation
+                    setTimeout(() => {
+                        this.innerHTML = '<i class="fas fa-check"></i> PDF Ready!';
+                        
+                        // Create a printable version
+                        const printContent = `
+                            <html>
+                                <head>
+                                    <title>MoneySnap AI Analysis</title>
+                                    <style>
+                                        body { font-family: Arial, sans-serif; padding: 20px; }
+                                        h1 { color: #667eea; }
+                                        .section { margin: 20px 0; padding: 15px; border-left: 4px solid #667eea; background: #f9f9f9; }
+                                    </style>
+                                </head>
+                                <body>
+                                    <h1>💰 MoneySnap AI Analysis</h1>
+                                    <div class="section"><strong>Your Money Story:</strong><br>${analysis.story || ''}</div>
+                                    <div class="section"><strong>Risk Score:</strong> ${analysis.score || ''}</div>
+                                    <div class="section"><strong>Key Advice:</strong> ${analysis.advice || ''}</div>
+                                    <p><em>Generated on ${new Date().toLocaleDateString()} • MoneySnap AI</em></p>
+                                </body>
+                            </html>
+                        `;
+                        
+                        const printWindow = window.open('', '_blank');
+                        printWindow.document.write(printContent);
+                        printWindow.document.close();
+                        printWindow.print();
+                        
+                        setTimeout(() => {
+                            this.innerHTML = originalHTML;
+                            this.disabled = false;
+                        }, 2000);
+                        
+                    }, 1500);
+                });
+            }
+            
+            // New Analysis button already works via href
+        }
+        
+        // ========================
+        // HELPER FUNCTIONS
+        // ========================
+        function copyToClipboard(text, button) {
+            navigator.clipboard.writeText(text).then(() => {
+                const originalHTML = button.innerHTML;
+                button.innerHTML = '<i class="fas fa-check"></i> Copied!';
+                button.style.background = '#28a745';
+                
+                setTimeout(() => {
+                    button.innerHTML = originalHTML;
+                    button.style.background = '#4267B2';
+                }, 2000);
+                
+                alert('Analysis copied to clipboard! Share it anywhere.');
+            }).catch(err => {
+                console.error('Failed to copy:', err);
+                alert('Select the text below and copy manually:\n\n' + text);
+            });
+        }
+        
+        function getDemoAnalysis() {
+            return {
+                story: "You earn ₹75,000 per month. ₹35,000 goes to fixed costs (rent, bills, EMIs). You spend around ₹30,000 on other expenses. This means you earn ₹3,409 for each day you work. The first 11 workdays only cover your fixed costs. You're living month-to-month, which creates financial stress.",
+                score: "🟡 Medium Risk",
+                scoreExplanation: "You're covering expenses but could optimize further. Your work-money ratio shows room for improvement.",
+                monthEndShock: "Money gets tight around day 21 when discretionary spending catches up with fixed costs.",
+                workMoneyAha: "Each workday earns ₹3,409. First 11 days = fixed costs. Real discretionary earning starts after that.",
+                advice: "Track every expense for 3 days to see where money actually goes. Then reduce the top category by 10%.",
+                metrics: {
+                    dailyEarn: 3409,
+                    workdaysForFixed: 11,
+                    disposable: 40000
+                }
+            };
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoneySnap AI • Your Money Story in 2 Minutes</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💰</text></svg>">
+</head>
+<body>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <i class="fas fa-brain"></i>
+                <span>MoneySnap AI</span>
+            </div>
+            <div class="tagline">
+                Like WeTransfer, but for your money story
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Step 1: Input Screen -->
+            <div id="input-screen" class="screen active">
+                <div class="hero-section">
+                    <h1 class="hero-title">
+                        <span class="gradient-text">I make good money</span>
+                        <span class="hero-subtitle">but feel broke at month-end 😢</span>
+                    </h1>
+                    <p class="hero-description">
+                        In 2 minutes, understand WHY your money disappears.<br>
+                        No tracking. No login. Just clarity.
+                    </p>
+                    
+                    <div class="hero-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-clock"></i>
+                            <span>2 min analysis</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-shield-alt"></i>
+                            <span>Zero tracking</span>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-robot"></i>
+                            <span>AI-powered</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="input-card">
+                    <h2><i class="fas fa-calculator"></i> Money Reality Snapshot</h2>
+                    <p class="card-subtitle">Just 5 rough numbers. No exact figures needed.</p>
+                    
+                    <div class="input-grid">
+                        <div class="input-group">
+                            <label for="income">
+                                <i class="fas fa-money-bill-wave"></i>
+                                Monthly Income
+                            </label>
+                            <div class="input-with-icon">
+                                <span class="currency">₹</span>
+                                <input type="number" id="income" placeholder="e.g., 75000" min="0" step="1000">
+                            </div>
+                            <div class="input-hint">What you earn after tax</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="fixed">
+                                <i class="fas fa-home"></i>
+                                Fixed Costs
+                            </label>
+                            <div class="input-with-icon">
+                                <span class="currency">₹</span>
+                                <input type="number" id="fixed" placeholder="e.g., 35000" min="0" step="1000">
+                            </div>
+                            <div class="input-hint">Rent, EMI, bills (can't avoid)</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="spending">
+                                <i class="fas fa-shopping-cart"></i>
+                                Approx Spending
+                            </label>
+                            <div class="input-with-icon">
+                                <span class="currency">₹</span>
+                                <input type="number" id="spending" placeholder="e.g., 25000" min="0" step="1000">
+                            </div>
+                            <div class="input-hint">Where money "disappears"</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="workdays">
+                                <i class="fas fa-calendar-alt"></i>
+                                Work Days/Month
+                            </label>
+                            <div class="input-with-icon">
+                                <input type="number" id="workdays" placeholder="e.g., 22" min="1" max="31" step="1">
+                                <span class="unit">days</span>
+                            </div>
+                            <div class="input-hint">How many days you actually work</div>
+                        </div>
+
+                        <div class="input-group">
+                            <label for="savings">
+                                <i class="fas fa-piggy-bank"></i>
+                                Last Month Savings
+                            </label>
+                            <div class="input-with-icon">
+                                <span class="currency">₹</span>
+                                <input type="number" id="savings" placeholder="e.g., 5000 (or 0)" min="0" step="1000">
+                            </div>
+                            <div class="input-hint">What remained last month (0 is okay)</div>
+                        </div>
+                    </div>
+
+                    <div class="action-section">
+                        <button id="analyze-btn" class="btn-primary">
+                            <i class="fas fa-magic"></i>
+                            Explain My Money Story
+                        </button>
+                        <p class="privacy-note">
+                            <i class="fas fa-lock"></i>
+                            No data stored. Analysis happens now, then disappears.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="value-props">
+                    <div class="value-prop">
+                        <div class="value-icon">
+                            <i class="fas fa-comments"></i>
+                        </div>
+                        <h3>AI Money Story</h3>
+                        <p>Not just numbers, but a human explanation of your money pattern</p>
+                    </div>
+                    <div class="value-prop">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3>Smart Insights</h3>
+                        <p>Identify why you feel broke and get one actionable step</p>
+                    </div>
+                    <div class="value-prop">
+                        <div class="value-icon">
+                            <i class="fas fa-seedling"></i>
+                        </div>
+                        <h3>Investment Ready</h3>
+                        <p>Personalized investment plan based on your financial health</p>
+                    </div>
+                </div>
+                
+                <div class="testimonial">
+                    <div class="quote-icon">"</div>
+                    <p class="quote">"For years I felt guilty about my spending. MoneySnap AI showed me it wasn't about willpower - it was about my money having too many jobs before it even reached me."</p>
+                    <div class="author">- Hitanshi T., 21, Marketing Manager</div>
+                </div>
+            </div>
+
+            <!-- Step 2: Loading Screen -->
+            <div id="loading-screen" class="screen">
+                <div class="loading-content">
+                    <div class="loading-animation">
+                        <i class="fas fa-brain fa-beat"></i>
+                    </div>
+                    <h2>AI is analyzing your money pattern</h2>
+                    <p class="loading-subtitle">Finding the story behind your numbers...</p>
+                    
+                    <div class="loading-steps">
+                        <div class="step active">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Calculating daily earnings</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Identifying spending patterns</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-check-circle"></i>
+                            <span>AI crafting your money story</span>
+                        </div>
+                        <div class="step">
+                            <i class="fas fa-check-circle"></i>
+                            <span>Preparing investment insights</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Step 3: Results Screen -->
+            <div id="results-screen" class="screen">
+                <div class="results-header">
+                    <button id="back-btn" class="btn-secondary">
+                        <i class="fas fa-arrow-left"></i> New Analysis
+                    </button>
+                    <h1>Your Money Story</h1>
+                    <p class="results-subtitle">AI-powered clarity on why you feel broke</p>
+                </div>
+
+                <div class="insights-container">
+                    <!-- Part 1: AI Money Story -->
+                    <div class="insight-card story-card">
+                        <div class="card-header">
+                            <i class="fas fa-comment-dots"></i>
+                            <h2>AI Money Story</h2>
+                        </div>
+                        <div class="ai-story" id="ai-story">
+                            <!-- AI-generated story will appear here -->
+                        </div>
+                    </div>
+
+                    <!-- Part 2: Busy But Broke Score -->
+                    <div class="insight-card score-card">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h2>Busy But Broke Score</h2>
+                        </div>
+                        <div class="score-display">
+                            <div class="score-circle" id="score-circle">
+                                <span class="score-value">72%</span>
+                                <span class="score-label">Risk</span>
+                            </div>
+                            <div class="score-explanation">
+                                <h3 id="score-title">🟠 Medium Risk</h3>
+                                <p id="score-text">You work many days, but money doesn't grow with effort</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Part 3: Month-End Shock -->
+                    <div class="insight-card">
+                        <div class="card-header">
+                            <i class="fas fa-calendar-times"></i>
+                            <h2>Month-End Shock</h2>
+                        </div>
+                        <div class="insight-content">
+                            <p id="month-end-text">Your money feels fine until day 18, then disappears</p>
+                            <div class="calendar-visual">
+                                <div class="calendar-days">
+                                    <!-- Generated by JS -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Part 4: Work → Money Insight -->
+                    <div class="insight-card">
+                        <div class="card-header">
+                            <i class="fas fa-briefcase"></i>
+                            <h2>Work → Money Reality</h2>
+                        </div>
+                        <div class="insight-content">
+                            <div class="money-per-day">
+                                <div class="money-amount" id="daily-earnings">₹3,000</div>
+                                <div class="money-label">per working day</div>
+                            </div>
+                            <p id="work-insight-text">First 14 days of work only pay for fixed costs</p>
+                        </div>
+                    </div>
+
+                    <!-- Part 5: One Small Advice -->
+                    <div class="insight-card advice-card">
+                        <div class="card-header">
+                            <i class="fas fa-lightbulb"></i>
+                            <h2>One Small Action</h2>
+                        </div>
+                        <div class="advice-content">
+                            <div class="advice-bubble">
+                                <p id="advice-text">Next month, stop extra spending after day 18</p>
+                            </div>
+                            <div class="advice-cta">
+                                <button class="btn-action">
+                                    <i class="fas fa-check-circle"></i>
+                                    I'll try this
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- ===== INVESTMENT FEATURES SECTION ===== -->
+                    <div class="insight-card investment-section">
+                        <div class="card-header">
+                            <i class="fas fa-chart-line"></i>
+                            <h2>Investment Potential Analysis</h2>
+                        </div>
+                        
+                        <div class="investment-container">
+                            <!-- Investment Personality -->
+                            <div class="investment-card">
+                                <div class="investment-header">
+                                    <i class="fas fa-user-tie"></i>
+                                    <h3>Your Investment Personality</h3>
+                                </div>
+                                <div class="investment-content">
+                                    <div class="personality-badge" id="invest-personality">
+                                        <span>🧠 Analytical Investor</span>
+                                    </div>
+                                    <p id="personality-desc">You research carefully but may delay action due to over-analysis</p>
+                                    
+                                    <div class="personality-stats">
+                                        <div class="stat">
+                                            <span class="stat-label">Risk Tolerance</span>
+                                            <div class="stat-bar">
+                                                <div class="stat-fill" id="risk-tolerance-bar" style="width: 60%"></div>
+                                            </div>
+                                            <span class="stat-value" id="risk-tolerance">Medium</span>
+                                        </div>
+                                        <div class="stat">
+                                            <span class="stat-label">Action Speed</span>
+                                            <div class="stat-bar">
+                                                <div class="stat-fill" id="action-speed-bar" style="width: 40%"></div>
+                                            </div>
+                                            <span class="stat-value" id="action-speed">Slow</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Investment Readiness Score -->
+                            <div class="investment-card">
+                                <div class="investment-header">
+                                    <i class="fas fa-battery-three-quarters"></i>
+                                    <h3>Investment Readiness Score</h3>
+                                </div>
+                                <div class="investment-content">
+                                    <div class="readiness-score">
+                                        <div class="score-circle-large">
+                                            <div class="score-inner">
+                                                <span class="score-number" id="readiness-score">68</span>
+                                                <span class="score-text">/100</span>
+                                            </div>
+                                        </div>
+                                        <div class="score-breakdown">
+                                            <div class="breakdown-item">
+                                                <span class="breakdown-label">Emergency Fund</span>
+                                                <div class="breakdown-bar">
+                                                    <div class="breakdown-fill good"></div>
+                                                </div>
+                                                <span class="breakdown-value">Good ✓</span>
+                                            </div>
+                                            <div class="breakdown-item">
+                                                <span class="breakdown-label">Debt Freedom</span>
+                                                <div class="breakdown-bar">
+                                                    <div class="breakdown-fill medium"></div>
+                                                </div>
+                                                <span class="breakdown-value">Medium ⚠️</span>
+                                            </div>
+                                            <div class="breakdown-item">
+                                                <span class="breakdown-label">Savings Rate</span>
+                                                <div class="breakdown-bar">
+                                                    <div class="breakdown-fill low"></div>
+                                                </div>
+                                                <span class="breakdown-value">Needs Work</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Smart Investment Suggestions -->
+                            <div class="investment-card">
+                                <div class="investment-header">
+                                    <i class="fas fa-lightbulb"></i>
+                                    <h3>Smart Investment Suggestions</h3>
+                                </div>
+                                <div class="investment-content">
+                                    <div class="suggestion-list">
+                                        <div class="suggestion" data-risk="low">
+                                            <div class="suggestion-icon">🛡️</div>
+                                            <div class="suggestion-text">
+                                                <h4>Start Small & Safe</h4>
+                                                <p>Begin with ₹500/month in Liquid Funds</p>
+                                                <span class="suggestion-tag">Low Risk</span>
+                                            </div>
+                                        </div>
+                                        <div class="suggestion" data-risk="medium">
+                                            <div class="suggestion-icon">⚖️</div>
+                                            <div class="suggestion-text">
+                                                <h4>Balance Growth & Safety</h4>
+                                                <p>Add ₹1,000/month to Index Funds</p>
+                                                <span class="suggestion-tag">Medium Risk</span>
+                                            </div>
+                                        </div>
+                                        <div class="suggestion" data-risk="high">
+                                            <div class="suggestion-icon">📈</div>
+                                            <div class="suggestion-text">
+                                                <h4>Future Growth Potential</h4>
+                                                <p>Consider ₹300/month in Equity Funds</p>
+                                                <span class="suggestion-tag">High Risk</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="investment-action">
+                                        <button class="btn-invest" id="show-investment-plan">
+                                            <i class="fas fa-chart-pie"></i>
+                                            Generate My 6-Month Investment Plan
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Investment Timeline -->
+                            <div class="investment-card">
+                                <div class="investment-header">
+                                    <i class="fas fa-calendar-alt"></i>
+                                    <h3>Your Money Growth Timeline</h3>
+                                </div>
+                                <div class="investment-content">
+                                    <div class="timeline">
+                                        <div class="timeline-item">
+                                            <div class="timeline-dot current"></div>
+                                            <div class="timeline-content">
+                                                <h4>Month 1-3</h4>
+                                                <p>Build emergency fund (3 months expenses)</p>
+                                                <div class="timeline-amount">₹15,000 target</div>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-dot"></div>
+                                            <div class="timeline-content">
+                                                <h4>Month 4-6</h4>
+                                                <p>Start systematic investments (SIPs)</p>
+                                                <div class="timeline-amount">₹2,000/month</div>
+                                            </div>
+                                        </div>
+                                        <div class="timeline-item">
+                                            <div class="timeline-dot"></div>
+                                            <div class="timeline-content">
+                                                <h4>Year 1</h4>
+                                                <p>Diversify into different asset classes</p>
+                                                <div class="timeline-amount">₹50,000+ portfolio</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Optional: Mini AI Chat -->
+                    <div class="ai-chat-card">
+                        <div class="card-header">
+                            <i class="fas fa-robot"></i>
+                            <h2>Ask AI About Your Money</h2>
+                        </div>
+                        <div class="chat-container">
+                            <div class="chat-messages" id="chat-messages">
+                                <div class="message ai-message">
+                                    <p>Hi! I'm your AI money assistant. Ask me anything about your money story or investment plan!</p>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" id="chat-input" placeholder="e.g., Why am I always broke?">
+                                <button id="send-chat">
+                                    <i class="fas fa-paper-plane"></i>
+                                </button>
+                            </div>
+                            <div class="quick-questions">
+                                <button class="quick-q" data-q="Why am I always broke?">Why always broke?</button>
+                                <button class="quick-q" data-q="What should I change first?">Change first?</button>
+                                <button class="quick-q" data-q="Is my income low?">Income low?</button>
+                                <button class="quick-q" data-q="Should I start investing?">Start investing?</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="share-section">
+                    <p>Found this helpful?</p>
+                    <button class="btn-share">
+                        <i class="fas fa-share-alt"></i>
+                        Share with friends who feel broke
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>MoneySnap AI</h3>
+                    <p>Your money therapist in 2 minutes</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Privacy Promise</h3>
+                    <p>No data stored • No tracking • One-time analysis</p>
+                </div>
+                <div class="footer-section">
+                    <h3>What We Solve</h3>
+                    <p>"I make good money but feel broke" → Understanding why</p>
+                </div>
+            </div>
+            <!-- <div class="footer-bottom">
+                <p>© 2024 MoneySnap AI. Built with ❤️ for everyone who wants financial clarity.</p>
+            </div> -->
+        </footer>
+    </div>
+
+    <!-- Investment Plan Modal -->
+    <div id="investment-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-chart-pie"></i> Your 6-Month Investment Plan</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="plan-summary">
+                    <div class="plan-card">
+                        <h3>📊 Current Situation</h3>
+                        <ul>
+                            <li><strong>Monthly Income:</strong> ₹75,000</li>
+                            <li><strong>Available for Investment:</strong> ₹5,000</li>
+                            <li><strong>Emergency Fund:</strong> ₹15,000 needed</li>
+                            <li><strong>Risk Profile:</strong> Medium (60/100)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="plan-card">
+                        <h3>🎯 6-Month Plan</h3>
+                        <div class="plan-timeline">
+                            <div class="plan-month">
+                                <h4>Months 1-2</h4>
+                                <p>Build emergency fund to ₹15,000</p>
+                                <span class="plan-amount">₹7,500/month</span>
+                            </div>
+                            <div class="plan-month">
+                                <h4>Months 3-4</h4>
+                                <p>Start ₹2,000 SIP in Index Funds</p>
+                                <span class="plan-amount">50% equity, 50% debt</span>
+                            </div>
+                            <div class="plan-month">
+                                <h4>Months 5-6</h4>
+                                <p>Add ₹1,000 to Liquid Funds</p>
+                                <span class="plan-amount">Build short-term corpus</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-card">
+                        <h3>📈 Expected Growth</h3>
+                        <div class="growth-projection">
+                            <div class="projection-item">
+                                <span class="projection-label">6 Months</span>
+                                <span class="projection-value">₹27,000</span>
+                                <span class="projection-gain">+₹1,200 gains</span>
+                            </div>
+                            <div class="projection-item">
+                                <span class="projection-label">1 Year</span>
+                                <span class="projection-value">₹60,000</span>
+                                <span class="projection-gain">+₹4,800 gains</span>
+                            </div>
+                            <div class="projection-item">
+                                <span class="projection-label">3 Years</span>
+                                <span class="projection-value">₹2,16,000</span>
+                                <span class="projection-gain">+₹43,200 gains</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="plan-card">
+                        <h3>✅ Action Steps</h3>
+                        <ol class="action-steps">
+                            <li>Open demat account with Zerodha/Upstox</li>
+                            <li>Set up auto-debit for SIP starting next month</li>
+                            <li>Download Coin/Zerodha app for tracking</li>
+                            <li>Review plan after 3 months</li>
+                        </ol>
+                    </div>
+                </div>
+                
+                <div class="modal-actions">
+                    <button class="btn-primary" id="save-plan">
+                        <i class="fas fa-download"></i> Download PDF Plan
+                    </button>
+                    <button class="btn-secondary" id="share-plan">
+                        <i class="fas fa-share-alt"></i> Share with Advisor
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
